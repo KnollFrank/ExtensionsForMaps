@@ -100,7 +100,8 @@ public class StopsAdapter extends RecyclerView.Adapter<ViewHolder> {
     @Override
     public int getItemCount() {
         return route
-                .map(_route -> _route.stops().size())
+                .map(Route::stops)
+                .map(List::size)
                 .orElse(0);
     }
 
